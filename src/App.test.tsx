@@ -92,12 +92,13 @@ describe("createUserManager", () => {
   it("is a public client using the code flow with no secret", () => {
     const manager = createUserManager({
       issuer: "https://acme.dev.skycloakid.com",
-      clientId: "abc123",
+      oauthId: "abc123",
       redirectUri: "http://localhost:5173/",
       postLogoutRedirectUri: "http://localhost:5173/",
     });
     expect(manager.settings.response_type).toBe("code");
     expect(manager.settings.client_secret).toBeUndefined();
+    expect(manager.settings.client_id).toBe("abc123");
     expect(manager.settings.authority).toBe("https://acme.dev.skycloakid.com");
   });
 });

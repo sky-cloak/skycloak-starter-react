@@ -23,7 +23,7 @@ const AuthContext = createContext<AuthState | null>(null);
 export function createUserManager(config: AuthConfig): UserManager {
   return new UserManager({
     authority: config.issuer,
-    client_id: config.clientId,
+    client_id: config.oauthId,
     redirect_uri: config.redirectUri,
     post_logout_redirect_uri: config.postLogoutRedirectUri,
     response_type: "code",

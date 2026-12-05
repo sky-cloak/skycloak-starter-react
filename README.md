@@ -4,7 +4,7 @@ A Vite + React single page app that signs in with the authorization code flow an
 
 ## Run it
 
-1. `cp .env.example .env` and set `VITE_SKYCLOAK_ISSUER` and `VITE_SKYCLOAK_CLIENT_ID` (see below).
+1. `cp .env.example .env` and set `VITE_SKYCLOAK_ISSUER` and `VITE_SKYCLOAK_OAUTH_ID` (see below).
 2. `npm install`
 3. `npm run dev`, then open http://localhost:5173.
 
@@ -13,7 +13,7 @@ In your project, register a public application (authorization code with PKCE) wi
 | Variable | Meaning |
 |---|---|
 | `VITE_SKYCLOAK_ISSUER` | Issuer of your project, `https://{project}.{region}.skycloakid.com`, no trailing slash |
-| `VITE_SKYCLOAK_CLIENT_ID` | Client ID of the public application |
+| `VITE_SKYCLOAK_OAUTH_ID` | OAuth ID of the public application, sent as `client_id` at sign-in |
 
 Both values are public. Never add a client secret to a browser app.
 

@@ -2,5 +2,5 @@
 
 interface ImportMetaEnv {
   readonly VITE_SKYCLOAK_ISSUER?: string;
-  readonly VITE_SKYCLOAK_CLIENT_ID?: string;
+  readonly VITE_SKYCLOAK_OAUTH_ID?: string;
 }
