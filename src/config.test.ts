@@ -8,13 +8,13 @@ describe("loadConfig", () => {
     const config = loadConfig(
       {
         VITE_SKYCLOAK_ISSUER: "https://acme.dev.skycloakid.com/",
-        VITE_SKYCLOAK_CLIENT_ID: "abc123",
+        VITE_SKYCLOAK_OAUTH_ID: "abc123",
       },
       origin,
     );
     expect(config).toEqual({
       issuer: "https://acme.dev.skycloakid.com",
-      clientId: "abc123",
+      oauthId: "abc123",
       redirectUri: "http://localhost:5173/",
       postLogoutRedirectUri: "http://localhost:5173/",
     });
@@ -22,7 +22,7 @@ describe("loadConfig", () => {
 
   it("names every missing variable", () => {
     expect(() => loadConfig({}, origin)).toThrow(
-      /VITE_SKYCLOAK_ISSUER and VITE_SKYCLOAK_CLIENT_ID/,
+      /VITE_SKYCLOAK_ISSUER and VITE_SKYCLOAK_OAUTH_ID/,
     );
   });
 });
