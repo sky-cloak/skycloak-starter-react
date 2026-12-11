@@ -2,6 +2,10 @@
 
 A Vite + React single page app that signs in with the authorization code flow and PKCE as a public client (no client secret). It shows sign in, sign out and the signed-in user, and uses [oidc-client-ts](https://github.com/authts/oidc-client-ts).
 
+## Use the template
+
+On [GitHub](https://github.com/sky-cloak/skycloak-starter-react), select **Use this template**, then **Create a new repository**.
+
 ## Run it
 
 1. `cp .env.example .env` and set `VITE_SKYCLOAK_ISSUER` and `VITE_SKYCLOAK_OAUTH_ID` (see below).
