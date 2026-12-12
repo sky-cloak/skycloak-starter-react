@@ -18,3 +18,19 @@ it.each([
   expect(href.startsWith(`https://${host}/`)).toBe(true);
   expect(decodeURIComponent(href)).toContain(repository);
 });
+
+// Keys only: the globs are never loaded, they list the files that exist.
+const files = Object.keys(
+  import.meta.glob(["../**", "!../node_modules/**", "!../dist/**", "!../.git/**"]),
+).map((file) => file.replace(/^\.\.\//, ""));
+
+it("only links to files that exist", () => {
+  const links = [...readme.matchAll(/\[[^\]]*\]\(([^)\s]+)\)/g)]
+    .map(([, href = ""]) => href)
+    .filter((href) => !/^([a-z][a-z0-9+.-]*:|#|\/\/)/i.test(href));
+  expect(links).toContain("AGENTS.md");
+  for (const href of links) {
+    const path = decodeURIComponent(href.split(/[#?]/)[0] ?? "").replace(/^\.\//, "");
+    expect(files, `${href} is missing`).toContain(path);
+  }
+});
