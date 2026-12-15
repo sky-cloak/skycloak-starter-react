@@ -7,7 +7,7 @@ This is a Vite + React single page app that signs in with [oidc-client-ts](https
 Set two environment variables (locally in `.env`, copied from `.env.example`; in a hosted tool, in its secrets or environment settings):
 
 - `VITE_SKYCLOAK_ISSUER`: the issuer of the project, in the form `https://{project}.{region}.skycloakid.com`, with no trailing slash.
-- `VITE_SKYCLOAK_OAUTH_ID`: the OAuth ID of the public application, sent as `client_id` at sign-in.
+- `VITE_SKYCLOAK_CLIENT_ID`: the client ID of the public application, sent as `client_id` at sign-in.
 
 Both values are public. They are read in `src/config.ts`, and the app fails early with the variable name when one is missing.
 
