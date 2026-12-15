@@ -92,7 +92,7 @@ describe("createUserManager", () => {
   it("is a public client using the code flow with no secret", () => {
     const manager = createUserManager({
       issuer: "https://acme.dev.skycloakid.com",
-      oauthId: "abc123",
+      clientId: "abc123",
       redirectUri: "http://localhost:5173/",
       postLogoutRedirectUri: "http://localhost:5173/",
     });
