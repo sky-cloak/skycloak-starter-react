@@ -29,11 +29,12 @@ In a hosted AI coding tool, also register the tool's preview URL (its origin wit
 - `npm install`: install dependencies
 - `npm run dev`: start the dev server at http://localhost:5173
 - `npm run build`: type check and build to `dist/`
-- `npm test`: run the tests
+- `npm test`: run the app tests
+- `npm run test:readme`: check the starter README links. CI runs this only in the starter repository.
 
 Run `npm run build` and `npm test` before finishing a change.
 
 ## Conventions
 
 - Say "project" in text and code comments, for the thing the issuer belongs to.
-- Keep README links to files relative and pointing at files that exist; a test checks this.
+- Keep README links to files relative and pointing at files that exist.

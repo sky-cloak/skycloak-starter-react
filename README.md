@@ -4,7 +4,7 @@ A Vite + React single page app that signs in with the authorization code flow an
 
 ## Use the template
 
-On [GitHub](https://github.com/sky-cloak/skycloak-starter-react), select **Use this template**, then **Create a new repository**.
+[Use this template](https://github.com/sky-cloak/skycloak-starter-react/generate) to create a new repository.
 
 ## Run it
 

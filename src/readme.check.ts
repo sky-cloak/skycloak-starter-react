@@ -3,9 +3,8 @@ import readme from "../README.md?raw";
 
 const repository = "sky-cloak/skycloak-starter-react";
 
-it("points readers to the starter on GitHub to use the template", () => {
-  expect(readme).toContain(`[GitHub](https://github.com/${repository})`);
-  expect(readme).toContain("**Use this template**");
+it("links directly to the template creation form", () => {
+  expect(readme).toContain(`[Use this template](https://github.com/${repository}/generate)`);
 });
 
 it.each([
