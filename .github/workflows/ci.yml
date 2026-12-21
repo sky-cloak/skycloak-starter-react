@@ -23,3 +23,5 @@ jobs:
           VITE_SKYCLOAK_ISSUER: https://example.dev.skycloakid.com
           VITE_SKYCLOAK_CLIENT_ID: ci-client
       - run: npm test
+      - run: npm run test:readme
+        if: github.repository == 'sky-cloak/skycloak-starter-react'
