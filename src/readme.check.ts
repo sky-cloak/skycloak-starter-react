@@ -79,3 +79,18 @@ it.each([
 it("keeps spaces inside angle brackets", () => {
   expect(localLinks('[guide](<my guide.md> "Guide")')).toEqual(["my guide.md"]);
 });
+
+it("pins every workflow action to a full commit SHA", () => {
+  const workflows = import.meta.glob<string>("../.github/workflows/*.{yml,yaml}", {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  });
+  const actions = Object.values(workflows).flatMap((workflow) =>
+    [...workflow.matchAll(/^\s*(?:-\s+)?uses:\s*["']?([^\s"'#]+)/gm)].map(([, action = ""]) => action),
+  );
+  expect(actions.length).toBeGreaterThan(0);
+  for (const action of actions.filter((action) => !action.startsWith("./"))) {
+    expect(action).toMatch(/@[0-9a-f]{40}$/);
+  }
+});
